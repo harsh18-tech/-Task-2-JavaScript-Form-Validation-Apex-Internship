@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nisarg - Web Developer Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #1a1f21;
+      --bg-light: #252b2e;
+      --text-primary: #ccf5ce;
+      --text-secondary: #a888cdf8;
+      --accent-primary: #4caf50;
+      --accent-primary-hover: #66bb6a;
+      --accent-secondary: #388e3c;
+      --border-color: #444;
+      --error-color: #ff6b6b;
+      --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px; /* Adjust to nav bar height */
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      text-align: center;
+      padding-top: 80px; /* Prevent content from hiding behind fixed nav */
+    }
+    
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    h1 {
+      color: var(--text-secondary);
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 10px auto 20px;
+    }
+
+    /* General heading style for sections */
+    h2 {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    img {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: var(--accent-primary);
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    /* Contact Form Styles */
+    form {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 25px;
+      background-color: var(--bg-light);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--text-primary);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-size: 1rem;
+      box-sizing: border-box; /* Ensures padding doesn't affect width */
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 8px rgba(76, 175, 80, 0.4); /* Can't use var in rgba easily */
+    }
+
+    /* Validation Styles */
+    input.invalid,
+    textarea.invalid {
+      border-color: var(--error-color);
+    }
+
+    .error-message {
+      color: var(--error-color);
+      font-size: 0.9rem;
+      margin-top: 5px;
+      min-height: 1em; /* Prevents layout shift when messages appear/disappear */
+    }
+
+    .form-success-message {
+      color: var(--accent-primary-hover);
+      background-color: rgba(76, 175, 80, 0.1);
+      border: 1px solid var(--accent-primary);
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      margin-top: 15px;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    /* Responsive Layout Styles */
+    .page-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 25px 0;
+    }
+
+    .main-content {
+      /* This will become the grid container on larger screens */
+    }
+
+    .footer-actions {
+      margin-top: 30px;
+    }
+
+    /* Media Query for larger screens (tablets and desktops) */
+    @media (min-width: 900px) {
+      .main-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+      }
+
+      .intro-content {
+        text-align: left;
+      }
+
+      /* Align other sections to the left for consistency on desktop */
+      .gallery, .todo-section { /* todo-section is now a grid item */
+        text-align: left;
+        margin-top: 0; /* Reset margin for grid layout */
+      }
+    }
+
+    /* Image Gallery Styles */
+    .gallery {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      font-size: 2.5rem;
+      color: var(--text-secondary);
+      margin-bottom: 25px;
+    }
+
+    .main-image-display {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+      margin-bottom: 20px;
+      object-fit: cover;
+      aspect-ratio: 16 / 9;
+    }
+
+    .thumbnail-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .thumbnail {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+      cursor: pointer;
+      object-fit: cover;
+      border: 3px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .thumbnail:hover {
+      transform: scale(1.05);
+    }
+
+    .thumbnail.active {
+      border-color: var(--accent-primary);
+      transform: scale(1.05);
+    }
+
+    /* To-Do List Styles */
+    .todo-section {
+      max-width: 800px;
+      margin: 60px auto 0;
+      padding: 25px;
+      background-color: var(--bg-light);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .todo-section h2 {
+      font-size: 2.5rem;
+      color: var(--text-secondary);
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    #todo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    #todo-input {
+      flex-grow: 1;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    #todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+
+    #todo-list li {
+      background-color: var(--bg-dark);
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    #todo-list li.completed {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    /* Contact Slide-in Panel */
+    .contact-panel-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1001; /* Above header, below panel */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+
+    .contact-panel-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #contact { /* This is now the panel itself */
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 90%;
+      max-width: 500px;
+      background-color: var(--bg-light);
+      z-index: 1002; /* Above overlay */
+      box-shadow: -5px 0 15px var(--shadow-color);
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      overflow-y: auto;
+      padding: 25px;
+      padding-top: 80px; /* Space for close button */
+    }
+
+    #contact.is-open {
+      transform: translateX(0);
+    }
+
+    /* Header and Navigation Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--bg-light);
+      box-shadow: 0 2px 10px var(--shadow-color);
+      z-index: 1000;
+    }
+
+    nav ul {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80px;
+    }
+
+    nav li {
+      margin: 0 15px;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 6px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: white;
+      background-color: var(--accent-primary);
+    }
+
+    .close-panel-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#tasks">Tasks</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="contact-panel-overlay" id="contact-overlay"></div>
+
+  <div class="page-container">
+    <main class="main-content">
+      <div id="home" class="intro-content">
+        <h1>Nisarg 🌿</h1>
+        <p>During my internship at Apex Planet, I built a strong foundation in web development. I began with HTML to structure web content, moved to CSS for styling and layout, and then integrated JavaScript to create interactive user experiences. This hands-on project was instrumental in developing my practical front-end coding skills.</p>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Scenic view of a beach with waves and a clear sky" />
+        <p>Explore my professional network on <a href="https://www.linkedin.com/in/harsh-sonpuria-072a3032b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a>.</p>
+      </div>
+      <!-- To-Do List Section -->
+      <section id="tasks" class="todo-section">
+        <h2>Interactive Demo</h2>
+        <form id="todo-form">
+          <input type="text" id="todo-input" placeholder="Add a new task..." autocomplete="off">
+          <button type="submit">Add Task</button>
+        </form>
+        <ul id="todo-list"></ul>
+      </section>
+    </main>
+
+    <!-- Image Gallery Section -->
+    <section id="gallery" class="gallery">
+      <h2>Project Gallery</h2>
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Team collaborating around a desk with laptops and notes" class="main-image-display" id="mainImage">
+      <div class="thumbnail-container">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Team collaborating around a desk" class="thumbnail active">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80" alt="Two professionals discussing work over a laptop" class="thumbnail">
+        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1331&q=80" alt="Close-up of code on a laptop screen" class="thumbnail">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Modern workspace with multiple monitors showing code" class="thumbnail">
+        <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Person working on a laptop at a cafe table" class="thumbnail">
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-actions">
+        <button id="connect-button">Welcome Message</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Contact Form Section (Now a slide-out panel) -->
+  <section id="contact">
+    <button class="close-panel-btn" id="close-contact-panel">&times;</button>
+    <form id="contact-form" action="#" method="post">
+      <h2>Contact Me</h2>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+        <p class="error-message" id="name-error" aria-live="polite"></p>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+        <p class="error-message" id="email-error" aria-live="polite"></p>
+      </div>
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+        <p class="error-message" id="message-error" aria-live="polite"></p>
+      </div>
+      <button type="submit">Send Message</button>
+      <p id="form-success" class="form-success-message"></p>
+    </form>
+  </section>
+
+  <script>
+    function apex() {
+      alert("Welcome to my portfolio! This page showcases my journey into web development. Feel free to explore the projects and get in touch.");
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault(); // Stop the default form submission
+
+      // Get form inputs and error message elements
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const messageError = document.getElementById('message-error');
+      const successMessage = document.getElementById('form-success');
+
+      // Reset previous errors
+      let isValid = true;
+      nameError.textContent = '';
+      emailError.textContent = '';
+      messageError.textContent = '';
+      nameInput.classList.remove('invalid');
+      emailInput.classList.remove('invalid');
+      messageInput.classList.remove('invalid');
+      successMessage.textContent = '';
+      successMessage.style.opacity = 0;
+
+      // --- Validation Checks ---
+
+      // Validate Name: Must not be empty
+      if (nameInput.value.trim() === '') {
+        nameError.textContent = 'Name is required.';
+        nameInput.classList.add('invalid');
+        isValid = false;
+      }
+
+      // Validate Email: Must be a valid email format
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailInput.value.trim() === '') {
+        emailError.textContent = 'Email is required.';
+        emailInput.classList.add('invalid');
+        isValid = false;
+      } else if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = 'Please enter a valid email address.';
+        emailInput.classList.add('invalid');
+        isValid = false;
+      }
+
+      // Validate Message: Must be at least 10 characters
+      if (messageInput.value.trim().length < 10) {
+        messageError.textContent = 'Message must be at least 10 characters long.';
+        messageInput.classList.add('invalid');
+        isValid = false;
+      }
+
+      if (isValid) {
+        successMessage.textContent = 'Thank you for your message! I will get back to you soon.';
+        successMessage.style.opacity = 1;
+        document.getElementById('contact-form').reset(); // Clear the form fields
+
+        // Hide the success message after 5 seconds
+        setTimeout(() => {
+          successMessage.style.opacity = 0;
+        }, 5000);
+      }
+    }
+
+    // --- Image Gallery Logic ---
+    document.addEventListener('DOMContentLoaded', function() {
+      const mainImage = document.getElementById('mainImage');
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      const contactForm = document.getElementById('contact-form');
+      const connectButton = document.getElementById('connect-button');
+      const todoForm = document.getElementById('todo-form');
+      const todoInput = document.getElementById('todo-input');
+      const todoList = document.getElementById('todo-list');
+      const contactPanel = document.getElementById('contact');
+      const contactOverlay = document.getElementById('contact-overlay');
+      const contactNavLink = document.querySelector('nav a[href="#contact"]');
+      const closeContactBtn = document.getElementById('close-contact-panel');
+      const navLinks = document.querySelectorAll('nav a');
+
+
+      // Attach event listeners
+      contactForm.addEventListener('submit', handleFormSubmit);
+      connectButton.addEventListener('click', apex);
+
+      thumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', function() {
+          // Remove active class from the currently active thumbnail
+          const currentActive = document.querySelector('.thumbnail.active');
+          if (currentActive) {
+            currentActive.classList.remove('active');
+          }
+
+          // Add active class to the clicked thumbnail
+          this.classList.add('active');
+
+          // Update the main image src
+          mainImage.src = this.src;
+        });
+      });
+
+      // --- Nav active state on scroll ---
+      const sections = document.querySelectorAll('#home, #gallery, #tasks');
+
+      const observerOptions = {
+        root: null, // relative to the viewport
+        rootMargin: '0px',
+        threshold: 0.4 // 40% of the section must be visible
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach(section => observer.observe(section));
+
+      // --- Contact Panel Logic ---
+      function openContactPanel() {
+        navLinks.forEach(link => link.classList.remove('active'));
+        contactNavLink.classList.add('active');
+        contactPanel.classList.add('is-open');
+        contactOverlay.classList.add('is-open');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeContactPanel() {
+        contactPanel.classList.remove('is-open');
+        contactOverlay.classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+        // Let the IntersectionObserver handle re-activating the correct link on scroll
+        contactNavLink.classList.remove('active');
+      }
+
+      contactNavLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        openContactPanel();
+      });
+
+      closeContactBtn.addEventListener('click', closeContactPanel);
+      contactOverlay.addEventListener('click', closeContactPanel);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && contactPanel.classList.contains('is-open')) {
+          closeContactPanel();
+        }
+      });
+
+
+      // --- To-Do List Logic ---
+      todoForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const taskText = todoInput.value.trim();
+
+        if (taskText !== '') {
+          addTask(taskText);
+          todoInput.value = '';
+          todoInput.focus();
+        }
+      });
+
+      todoList.addEventListener('click', function(event) {
+        const item = event.target;
+        // Mark task as complete
+        if (item.tagName === 'LI') {
+          item.classList.toggle('completed');
+        }
+        // Delete task
+        if (item.tagName === 'SPAN' && item.classList.contains('delete-btn')) {
+          item.parentElement.remove();
+        }
+      });
+
+      function addTask(taskText) {
+        const li = document.createElement('li');
+        li.textContent = taskText;
+
+        const deleteBtn = document.createElement('span');
+        deleteBtn.textContent = '✖';
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.style.cursor = 'pointer';
+        deleteBtn.style.marginLeft = '15px';
+
+        li.appendChild(deleteBtn);
+        todoList.appendChild(li);
+      }
+    });
+  </script>
+
+</body>
+</html>
